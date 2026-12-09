@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{notfound.title}}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">{{site.a11y.skip}}</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{{@prefix}}/">{{site.brand}}</a>
+    <nav aria-label="{{site.a11y.main_nav}}">
+      <a href="https://elena.luppol.com">{{people.elena.name}}</a>
+      <a href="https://albert.luppol.com{{@prefix}}/">{{people.albert.name}}</a>
+      <a href="https://hlib.luppol.com">{{people.hlib.name}}</a>
+    </nav>
+    {{@switcher}}
+  </div>
+</header>
+
+<main id="content">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>{{notfound.heading}}</h1>
+      <p class="lede">{{notfound.text}}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{@prefix}}/">{{notfound.home}}</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <span>{{site.copyright}}</span>
+  <nav aria-label="{{site.a11y.footer_nav}}">
+    <a href="https://elena.luppol.com">{{people.elena.name}}</a>
+    <a href="https://albert.luppol.com{{@prefix}}/">{{people.albert.name}}</a>
+    <a href="https://hlib.luppol.com">{{people.hlib.name}}</a>
+  </nav>
+</footer>
+
+</body>
+</html>

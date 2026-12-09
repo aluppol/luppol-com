@@ -5,7 +5,12 @@
   },
   "site": {
     "brand": "Luppol",
-    "copyright": "© 2026 Luppol"
+    "copyright": "© 2026 Luppol",
+    "a11y": {
+      "skip": "Skip to content",
+      "main_nav": "Main",
+      "footer_nav": "Footer"
+    }
   },
   "home": {
     "title": "Luppol",
@@ -34,5 +39,11 @@
       "text": "Residential irrigation in the South Bay — sprinklers, drip, valves and controllers, under the name Bay Yard.",
       "go": "hlib.luppol.com →"
     }
+  },
+  "notfound": {
+    "title": "Page not found — {{site.brand}}",
+    "heading": "Page not found",
+    "text": "There is no page at this address.",
+    "home": "Go to the home page"
   }
 }
