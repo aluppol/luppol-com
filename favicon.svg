@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+rect { fill: #14161a; }
+text { fill: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  rect { fill: #e8ecf2; }
+  text { fill: #0d1014; }
+}
+</style>
+<rect width="64" height="64" rx="14"/>
+<text x="32" y="32" dominant-baseline="central" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="600">L</text>
+</svg>
