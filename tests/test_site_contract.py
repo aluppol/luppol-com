@@ -153,6 +153,54 @@ RU_NOTES = f"""<!doctype html>
 </html>
 """
 
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/"/>
+  </url>
+  <url>
+    <loc>https://example.org/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/"/>
+  </url>
+  <url>
+    <loc>https://example.org/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/notes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/notes/"/>
+  </url>
+  <url>
+    <loc>https://example.org/ru/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/notes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/notes/"/>
+  </url>
+</urlset>
+"""
+
+ABOUT_ENTRIES = """  <url>
+    <loc>https://example.org/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/about/"/>
+  </url>
+  <url>
+    <loc>https://example.org/ru/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://example.org/ru/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.org/about/"/>
+  </url>
+"""
+
+ROBOTS = """User-agent: *
+Allow: /
+Sitemap: https://example.org/sitemap.xml
+"""
+
 CASES = [
     {"id": "the base site: the default language at the root, the other under /ru/"},
     {
@@ -248,6 +296,12 @@ CASES = [
     {
         "id": "a new template is a page at /<name>/ and /ru/<name>/",
         "change_files": {"src/about.html": "<p>{{notes.text}}</p>\n"},
+        "expect_changes": {
+            "/sitemap.xml": {
+                "  <url>\n    <loc>https://example.org/</loc>": ABOUT_ENTRIES
+                + "  <url>\n    <loc>https://example.org/</loc>"
+            }
+        },
         "expect_new_pages": {
             "/about/": "<p>Some notes</p>\n",
             "/ru/about/": "<p>Несколько заметок</p>\n",
@@ -265,6 +319,8 @@ CASES = [
             "/ru/": {"https://example.org/": "https://example.net/"},
             "/notes/": {"https://example.org/": "https://example.net/"},
             "/ru/notes/": {"https://example.org/": "https://example.net/"},
+            "/sitemap.xml": {"https://example.org/": "https://example.net/"},
+            "/robots.txt": {"https://example.org/": "https://example.net/"},
         },
     },
     {
@@ -312,6 +368,49 @@ CASES = [
                 "  <nav class": "  <div><nav class",
                 "    <a href=": "  <a href=",
                 "  </nav>": "</nav></div>",
+            },
+        },
+    },
+    {
+        "id": "the page named 404 is a file in every language, without alternates, and not in the sitemap",
+        "change_files": {
+            "src/404.html": '<html lang="{{@lang}}">\n{{@switcher}}\n<p>{{notes.text}}</p>\n</html>\n'
+        },
+        "expect_new_pages": {
+            "/404.html": f"""<html lang="en">
+<nav class="lang" aria-label="Language">
+  {EN_LINK.format(mark=CURRENT).replace('href="/"', 'href="/404.html"')}
+  {RU_LINK.format(mark="").replace('href="/ru/"', 'href="/ru/404.html"')}
+</nav>
+<p>Some notes</p>
+</html>
+""",
+            "/ru/404.html": f"""<html lang="ru">
+<nav class="lang" aria-label="Язык">
+  {EN_LINK.format(mark="").replace('href="/"', 'href="/404.html"')}
+  {RU_LINK.format(mark=CURRENT).replace('href="/ru/"', 'href="/ru/404.html"')}
+</nav>
+<p>Несколько заметок</p>
+</html>
+""",
+        },
+    },
+    {
+        "id": "{{@url}} is the page's own absolute address and {{@origin}} the site's",
+        "change_files": {
+            "src/notes.html": NOTES_TEMPLATE.replace(
+                "</head>",
+                '<link rel="canonical" href="{{@url}}">\n<meta content="{{@origin}}/og.png">\n</head>',
+            )
+        },
+        "expect_changes": {
+            "/notes/": {
+                "</head>": '<link rel="canonical" href="https://example.org/notes/">\n'
+                '<meta content="https://example.org/og.png">\n</head>'
+            },
+            "/ru/notes/": {
+                "</head>": '<link rel="canonical" href="https://example.org/ru/notes/">\n'
+                '<meta content="https://example.org/og.png">\n</head>'
             },
         },
     },
@@ -452,7 +551,8 @@ def _base_sources() -> dict[str, str]:
 
 def _base_expected() -> dict[str, object]:
     pages = {"/": EN_HOME, "/ru/": RU_HOME, "/notes/": EN_NOTES, "/ru/notes/": RU_NOTES}
-    return {"pages": pages, "warnings": [], "error": None}
+    files = {**pages, "/sitemap.xml": SITEMAP, "/robots.txt": ROBOTS}
+    return {"pages": files, "warnings": [], "error": None}
 
 
 def _sources(case: dict) -> dict[str, str]:
@@ -469,7 +569,7 @@ def _outcome(sources: dict[str, str]) -> dict[str, object]:
         site = build_site(sources)
     except BuildError as error:
         return {"pages": {}, "warnings": [], "error": str(error)}
-    return {"pages": site.pages, "warnings": list(site.warnings), "error": None}
+    return {"pages": site.files, "warnings": list(site.warnings), "error": None}
 
 
 def _expected(case: dict) -> dict[str, object]:

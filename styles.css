@@ -5,7 +5,7 @@
   --fg: #14161a;
   --fg-muted: #5c6470;
   --line: #e3e6ea;
-  --accent: #1f6feb;
+  --accent: #196bea;
   --pill-live-bg: #e7f5ec;
   --pill-live-fg: #16653b;
   --pill-code-bg: #eef0f3;
@@ -115,6 +115,19 @@ a:hover { text-decoration: underline; }
   box-shadow: 0 0 0 1px var(--flag-edge);
 }
 
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+.skip-link:focus { top: 0.75rem; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -185,6 +198,7 @@ h2 {
 .prose { max-width: 42rem; }
 .prose p { margin: 0 0 1.1rem; }
 .prose p:last-child { margin-bottom: 0; }
+.prose p a { text-decoration: underline; text-underline-offset: 0.15em; }
 
 .stack {
   display: flex;

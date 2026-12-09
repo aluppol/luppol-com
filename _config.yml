@@ -1,4 +1,4 @@
-# GitHub Pages: publish the generated pages only, not their sources, tests and tools (see README.md)
+# GitHub Pages: publish the generated pages only, not their sources, tests, tools and the preview source (see README.md)
 exclude:
   - src
   - i18n
@@ -6,4 +6,5 @@ exclude:
   - sitegen
   - tests
   - tools
+  - preview
   - README.md
