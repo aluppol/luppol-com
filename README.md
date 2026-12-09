@@ -1,6 +1,6 @@
 # luppol.com
 
-[![ci](https://github.com/aluppol/luppol-com/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aluppol/luppol-com/actions/workflows/ci.yml)
+[![ci](https://github.com/aluppol/luppol-com/actions/workflows/ci.yml/badge.svg)](https://github.com/aluppol/luppol-com/actions/workflows/ci.yml)
 
 The source of [luppol.com](https://luppol.com), the family hub: one page with a card for each person that links to that person's own site. English is served at the root, Russian under [`/ru/`](https://luppol.com/ru/).
 
