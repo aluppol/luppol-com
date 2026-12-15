@@ -26,7 +26,7 @@ Both commands exit with 0 when they succeed, with 1 when the build refuses the s
 
 ## Add a text or a page
 
-Add the key to both files and use `{{key}}` in the template. A new page is a new `src/<name>.html`, served at `/<name>/` and `/ru/<name>/`; a template whose name starts with `_` is not a page. Links to this site's pages are written `{{@prefix}}/…` so that they stay in the reader's language; `{{@lang}}` is the code of the page's language. A text may use `{{@prefix}}`, `{{@lang}}` and `{{@demo}}`; `{{@alternates}}` and `{{@switcher}}` are blocks for the templates only.
+Add the key to both files and use `{{key}}` in the template. A new page is a new `src/<name>.html`, served at `/<name>/` and `/ru/<name>/`; a template whose name starts with `_` is not a page; `src/404.html` is the page GitHub Pages shows for a missing address, written to `/404.html` and `/ru/404.html`, without alternates and outside `sitemap.xml`. Links to this site's pages are written `{{@prefix}}/…` so that they stay in the reader's language; `{{@lang}}` is the code of the page's language. A text may use `{{@prefix}}`, `{{@lang}}` and `{{@demo}}`; `{{@url}}` (the page's own absolute address), `{{@origin}}` (the site's), `{{@alternates}}` and `{{@switcher}}` are for the templates only.
 
 ## Rules
 

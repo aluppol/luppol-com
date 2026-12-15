@@ -21,7 +21,7 @@ SITE_FILES = {
         {"language": {"name": "Русский", "switcher": "Язык"}, "home": {"title": "Главная"}}
     ),
 }
-PAGES = ("index.html", "ru/index.html")
+FILES = ("index.html", "ru/index.html", "sitemap.xml", "robots.txt")
 
 
 class CommandLineTest(unittest.TestCase):
@@ -35,21 +35,21 @@ class CommandLineTest(unittest.TestCase):
 
     def test_write_creates_the_pages_and_reports_the_counts(self) -> None:
         code, out, err = self.run_build()
-        self.assertEqual((0, "build.py: 2 pages, 2 written, 0 unchanged\n", ""), (code, out, err))
+        self.assertEqual((0, "build.py: 4 files, 4 written, 0 unchanged\n", ""), (code, out, err))
         russian_page = (self.root / "ru/index.html").read_text(encoding="utf-8")
         self.assertIn("<title>Главная</title>", russian_page)
 
     def test_a_second_write_changes_nothing(self) -> None:
         self.run_build()
-        times = [(self.root / page).stat().st_mtime_ns for page in PAGES]
+        times = [(self.root / page).stat().st_mtime_ns for page in FILES]
         code, out, _ = self.run_build()
-        self.assertEqual((0, "build.py: 2 pages, 0 written, 2 unchanged\n"), (code, out))
-        self.assertEqual(times, [(self.root / page).stat().st_mtime_ns for page in PAGES])
+        self.assertEqual((0, "build.py: 4 files, 0 written, 4 unchanged\n"), (code, out))
+        self.assertEqual(times, [(self.root / page).stat().st_mtime_ns for page in FILES])
 
     def test_check_passes_on_fresh_pages(self) -> None:
         self.run_build()
         self.assertEqual(
-            (0, "build.py --check: all 2 pages match the sources\n", ""), self.run_build("--check")
+            (0, "build.py --check: all 4 files match the sources\n", ""), self.run_build("--check")
         )
 
     def test_check_fails_on_a_stale_page(self) -> None:
@@ -85,7 +85,7 @@ class CommandLineTest(unittest.TestCase):
         code, out, err = self.run_build()
         self.assertEqual((1, ""), (code, out))
         self.assertIn("i18n/ru.json: missing key 'language.name'", err)
-        self.assertEqual([], [page for page in PAGES if (self.root / page).exists()])
+        self.assertEqual([], [page for page in FILES if (self.root / page).exists()])
 
     def test_build_py_passes_the_exit_code_to_the_process(self) -> None:
         completed = subprocess.run(

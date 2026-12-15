@@ -16,7 +16,7 @@ flowchart LR
     source["aluppol/aluppol.github.io<br/>where the generator changes"] -. "copied; CI fails on any difference" .-> generator
 ```
 
-Every visible text lives in `i18n/<lang>.json`; the template `src/index.html` holds the layout and `{{key}}` placeholders. `python3 build.py` turns them into static pages, which are committed, because GitHub Pages serves the repository as it is.
+Every visible text lives in `i18n/<lang>.json`; the template `src/index.html` holds the layout and `{{key}}` placeholders. `python3 build.py` turns them into static pages (`index.html`, `ru/index.html`, and `404.html`, `ru/404.html`, which GitHub Pages shows for a missing address), `sitemap.xml` and `robots.txt`, which are committed, because GitHub Pages serves the repository as it is. Hand-written beside them: `styles.css`, `favicon.svg`, and `og.png`, the link-preview picture, rendered once in a headless browser at 1200×630 from `preview/og.html` (not published).
 
 ## One generator for two sites
 
@@ -33,18 +33,18 @@ How to write bold text, links and line breaks inside a text: [`i18n/README.md`](
 ## Build, check, test
 
 ```bash
-python3 build.py                                    # write the pages from src/ and i18n/
+python3 build.py                                    # write the pages, sitemap.xml and robots.txt from src/ and i18n/
 python3 build.py --check                            # exit 1 if a committed page is not what the sources produce
 python3 -m unittest discover -s tests               # the generator's tests
 python3 tools/shared_files.py <checkout of aluppol/aluppol.github.io>   # exit 1 if a shared file differs
 ```
 
-Both commands of `build.py` exit with 0 when they succeed; with 1 when the build refuses the sources (the message names the file, and the key where the refusal is about one; nothing is written) or when `--check` finds a page that differs from the build, a page that is missing, or a page under `ru/` that no source produces; with 2 on an unknown argument.
+Both commands of `build.py` exit with 0 when they succeed; with 1 when the build refuses the sources (the message names the file, and the key where the refusal is about one; nothing is written) or when `--check` finds a file that differs from the build, a file that is missing, or a page under `ru/` that no source produces; with 2 on an unknown argument.
 
 The CI workflow runs the tests and `python3 build.py --check` on every push and pull request, with Python 3.11 and the newest Python 3, and compares the shared files with the generator's repository.
 
 ## Rules of the site
 
-- No JavaScript and no third-party requests: a page load is the HTML and `/styles.css`.
+- No JavaScript and no third-party requests: a page load is the HTML, `/styles.css` and `/favicon.svg`.
 - System fonts; light and dark follow `prefers-color-scheme`.
 - English and Russian, with the same facts in both.

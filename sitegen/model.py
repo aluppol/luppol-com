@@ -19,5 +19,5 @@ class Template:
 
 @dataclass(frozen=True)
 class Site:
-    pages: dict[str, str]
+    files: dict[str, str]
     warnings: tuple[str, ...]

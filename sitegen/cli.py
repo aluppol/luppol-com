@@ -2,14 +2,14 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from sitegen.disk import changed_pages, page_file, read_sources, stray_pages, write_pages
+from sitegen.disk import changed_files, output_path, read_sources, stray_pages, write_files
 from sitegen.model import BuildError, Site
 from sitegen.site import build_site
 
 ACCEPTED_ARGUMENTS = ([], ["--check"])
 USAGE = """usage: python3 build.py [--check]
-  python3 build.py           write the pages
-  python3 build.py --check   exit 1 if the committed pages differ from what the sources produce"""
+  python3 build.py           write the pages, sitemap.xml and robots.txt
+  python3 build.py --check   exit 1 if a committed file differs from what the sources produce"""
 
 
 def main(root: Path, arguments: Sequence[str]) -> int:
@@ -27,29 +27,29 @@ def main(root: Path, arguments: Sequence[str]) -> int:
 
 
 def write(root: Path, site: Site) -> int:
-    changed = changed_pages(root, site.pages)
-    write_pages(root, {address: site.pages[address] for address in changed})
-    for path in stray_pages(root, site.pages):
+    changed = changed_files(root, site.files)
+    write_files(root, {address: site.files[address] for address in changed})
+    for path in stray_pages(root, site.files):
         _warn(f"{path} is not produced by any source; delete it if it is stale")
-    unchanged = len(site.pages) - len(changed)
-    print(f"build.py: {len(site.pages)} pages, {len(changed)} written, {unchanged} unchanged")
+    unchanged = len(site.files) - len(changed)
+    print(f"build.py: {len(site.files)} files, {len(changed)} written, {unchanged} unchanged")
     return 0
 
 
 def check(root: Path, site: Site) -> int:
     findings = [
         *(
-            f"{page_file(address)} is not what the sources produce"
-            for address in changed_pages(root, site.pages)
+            f"{output_path(address)} is not what the sources produce"
+            for address in changed_files(root, site.files)
         ),
-        *(f"{path} is not produced by any source" for path in stray_pages(root, site.pages)),
+        *(f"{path} is not produced by any source" for path in stray_pages(root, site.files)),
     ]
     for finding in findings:
         print(f"build.py --check: {finding}", file=sys.stderr)
     if findings:
         print("Run: python3 build.py", file=sys.stderr)
         return 1
-    print(f"build.py --check: all {len(site.pages)} pages match the sources")
+    print(f"build.py --check: all {len(site.files)} files match the sources")
     return 0
 
 

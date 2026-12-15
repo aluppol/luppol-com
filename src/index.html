@@ -8,7 +8,12 @@
 <meta property="og:title" content="{{home.title}}">
 <meta property="og:description" content="{{home.description}}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@origin}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{@url}}">
 {{@alternates}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <style>
   .apex-hero { min-height: 62vh; display: flex; align-items: center; }
@@ -22,11 +27,12 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">{{site.a11y.skip}}</a>
 
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="{{@prefix}}/">{{site.brand}}</a>
-    <nav>
+    <nav aria-label="{{site.a11y.main_nav}}">
       <a href="https://elena.luppol.com">{{people.elena.name}}</a>
       <a href="https://albert.luppol.com{{@prefix}}/">{{people.albert.name}}</a>
       <a href="https://hlib.luppol.com">{{people.hlib.name}}</a>
@@ -35,7 +41,7 @@
   </div>
 </header>
 
-<main>
+<main id="content">
 
   <div class="hero apex-hero">
     <div class="wrap">
@@ -75,7 +81,7 @@
 
 <footer class="wrap">
   <span>{{site.copyright}}</span>
-  <nav>
+  <nav aria-label="{{site.a11y.footer_nav}}">
     <a href="https://elena.luppol.com">{{people.elena.name}}</a>
     <a href="https://albert.luppol.com{{@prefix}}/">{{people.albert.name}}</a>
     <a href="https://hlib.luppol.com">{{people.hlib.name}}</a>

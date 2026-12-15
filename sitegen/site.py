@@ -4,7 +4,19 @@ from sitegen.blocks import alternates, switcher
 from sitegen.checks import source_errors, unused_key_warnings
 from sitegen.model import BuildError, LanguageFile, Site, Template
 from sitegen.pages import PageSource, render_page
-from sitegen.settings import DEMO_QUERIES, DOMAIN_FILE, LANGUAGES, PREFIXES, TEMPLATE_FOLDER, TEXT_FOLDER
+from sitegen.settings import (
+    DEMO_QUERIES,
+    DOMAIN_FILE,
+    HOME_PAGE,
+    LANGUAGES,
+    NOT_FOUND_PAGE,
+    PREFIXES,
+    ROBOTS_ADDRESS,
+    SITEMAP_ADDRESS,
+    TEMPLATE_FOLDER,
+    TEXT_FOLDER,
+)
+from sitegen.sitemap import robots, sitemap
 from sitegen.texts import parse_language_file
 
 
@@ -14,7 +26,11 @@ def build_site(sources: Mapping[str, str]) -> Site:
     base = _base_address(sources)
     _refuse(source_errors(language_files, templates))
     pages = {address: render_page(page) for address, page in _page_sources(base, language_files, templates)}
-    return Site(pages, tuple(unused_key_warnings(language_files, templates)))
+    crawler_files = {
+        SITEMAP_ADDRESS: sitemap(base, _folder_addresses(templates)),
+        ROBOTS_ADDRESS: robots(base),
+    }
+    return Site({**pages, **crawler_files}, tuple(unused_key_warnings(language_files, templates)))
 
 
 def _language_files(sources: Mapping[str, str]) -> dict[str, LanguageFile]:
@@ -63,7 +79,14 @@ def _page_sources(
 
 def _template_address(template: Template) -> str:
     name = template.path.removeprefix(f"{TEMPLATE_FOLDER}/").removesuffix(".html")
-    return "/" if name == "index" else f"/{name}/"
+    if name == HOME_PAGE:
+        return "/"
+    return f"/{name}.html" if name == NOT_FOUND_PAGE else f"/{name}/"
+
+
+def _folder_addresses(templates: Sequence[Template]) -> list[str]:
+    addresses = [_template_address(template) for template in templates]
+    return [address for address in addresses if address.endswith("/")]
 
 
 def _page_variables(
@@ -73,6 +96,8 @@ def _page_variables(
         "@lang": language,
         "@prefix": PREFIXES[language],
         "@demo": DEMO_QUERIES[language],
+        "@url": f"{base}{PREFIXES[language]}{address}",
+        "@origin": base,
         "@alternates": alternates(base, address),
         "@switcher": switcher(language_files, language, address),
     }

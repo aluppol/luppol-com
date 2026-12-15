@@ -6,7 +6,7 @@ DEMO_QUERIES = {
 }
 
 TEXT_VARIABLES = ("@lang", "@prefix", "@demo")
-PAGE_VARIABLES = (*TEXT_VARIABLES, "@alternates", "@switcher")
+PAGE_VARIABLES = (*TEXT_VARIABLES, "@url", "@origin", "@alternates", "@switcher")
 
 LANGUAGE_NAME_KEY = "language.name"
 SWITCHER_LABEL_KEY = "language.switcher"
@@ -15,3 +15,8 @@ SWITCHER_KEYS = (LANGUAGE_NAME_KEY, SWITCHER_LABEL_KEY)
 DOMAIN_FILE = "CNAME"
 TEMPLATE_FOLDER = "src"
 TEXT_FOLDER = "i18n"
+
+HOME_PAGE = "index"
+NOT_FOUND_PAGE = "404"
+SITEMAP_ADDRESS = "/sitemap.xml"
+ROBOTS_ADDRESS = "/robots.txt"
