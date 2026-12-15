@@ -1,3 +1,6 @@
 
 # Agent context (local only)
 context.md
+
+# Python bytecode of the generator and its tests
+__pycache__/

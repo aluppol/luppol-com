@@ -13,7 +13,7 @@
 <style>
   .apex-hero { min-height: 62vh; display: flex; align-items: center; }
   .apex-hero h1 { font-size: clamp(3rem, 11vw, 6rem); margin-bottom: 1rem; }
-  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
   .person { display: block; border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.6rem; background: var(--bg-soft); color: var(--fg); }
   .person:hover { border-color: var(--fg-muted); text-decoration: none; }
   .person h3 { margin: 0 0 0.35rem; font-size: 1.15rem; letter-spacing: -0.01em; }

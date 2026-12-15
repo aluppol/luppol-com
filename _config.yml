@@ -1,5 +1,9 @@
-# GitHub Pages: publish the generated pages only, not their sources (see build.py, i18n/README.md)
+# GitHub Pages: publish the generated pages only, not their sources, tests and tools (see README.md)
 exclude:
   - src
   - i18n
   - build.py
+  - sitegen
+  - tests
+  - tools
+  - README.md
